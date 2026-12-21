@@ -1,0 +1,62 @@
+using System;
+
+namespace pda
+{
+    class Stalker
+    {
+        public string Callsign { get; private set; }
+        private int health;
+        private int radiation;
+        public int Money { get; private set; }
+        internal string pda { get; set; }
+
+        public Stalker(string callsign, int startMoney)
+        {
+            Callsign = callsign;
+            Money = startMoney;
+            if (startMoney < 0) Money = 0;
+
+            health = 100;
+            radiation = 0;
+            pda = "Общий канал Зоны";
+        }
+
+        public void EnterAnomaly(int anomalyDamage, int radDose)
+        {
+            int suitProtection = 15;
+            int finalDamage = anomalyDamage - suitProtection;
+            if (finalDamage < 0) finalDamage = 0;
+
+            health = health - finalDamage;
+            radiation = radiation + radDose;
+
+            if (health <= 0)
+            {
+                health = 0;
+                string sosSignal = "[SOS]: Сталкер " + Callsign + " погиб в аномалии!";
+                Console.WriteLine(sosSignal);
+            }
+        }
+
+        public void UseAntirad()
+        {
+            radiation = radiation - 50;
+            if (radiation < 0) radiation = 0;
+            health = health - 5;
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Stalker hero = new Stalker("Стрелок", 2500);
+            Console.WriteLine(hero.Callsign);
+            Console.WriteLine(hero.Money);
+            Console.WriteLine(hero.pda);
+
+            hero.EnterAnomaly(40, 30);
+            hero.UseAntirad();
+        }
+    }
+}
